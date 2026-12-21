@@ -1,0 +1,1 @@
+setTimeout(function(){var n=document.getElementById('bootHint'),b=document.getElementById('boot');if(n&&b&&!b.hidden){n.innerHTML='首次加载可能较慢，请保持网络连接。<br>如在应用内无法打开，请换用浏览器。 <a href="./">重新载入</a>'}},15000)

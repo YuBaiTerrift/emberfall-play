@@ -1,0 +1,457 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>余烬纪元 · 素材与许可</title><style>body{max-width:760px;margin:auto;padding:3rem 1rem;background:#0c1920;color:#e8edee;font:16px/1.8 system-ui}a,h1{color:#ffda9f}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style><a href="./">返回游戏</a><h1>素材与许可</h1><p>网页版按需加载轻量材质和网格。战役由当前设备运行，存档保存在当前浏览器。下文包括桌面版本的来源记录。</p><pre># 余烬纪元 · 九城同盟的素材与组件
+
+本作是架空的单人战略游戏。地图、兵种参数、国家加成、战斗与城市收支均由本项目实现。运行时从安装目录读取本地内容。下面的参考链接供核对出处，离线游玩无需访问这些页面。
+
+## 运行时组件
+
+3D 渲染使用 [Three.js](https://github.com/mrdoob/three.js/tree/r180) r180，遵循其 [MIT 许可](https://github.com/mrdoob/three.js/blob/r180/LICENSE)。Windows 容器使用 Microsoft Edge WebView2 SDK。程序用[本地目录映射](https://learn.microsoft.com/microsoft-edge/webview2/concepts/working-with-local-content)加载内置界面，游戏逻辑由专用工作线程执行。随桌面程序提供的 licenses 目录包含 Three-MIT.txt、WebView2-LICENSE.txt 与 WebView2-NOTICE.txt。
+
+网格按需解压使用 Three.js 附带的 fflate 0.8.2。许可随包提供于 [fflate-license.md](fflate-license.md)。纹理编译工具使用 ispc_texcomp 生成 GPU 纹理，发行版直接读取压缩数据。
+
+可选的同网托管使用 [Node.js](https://nodejs.org/)、[ws](https://github.com/websockets/ws)、[node-qrcode](https://github.com/soldair/node-qrcode) 和打包依赖。版本和许可证见随发行程序解开的 licenses/Node-LICENSE.txt 与 Relay-LICENSES.txt。客户端的 124 个音效和 6 首配乐同时保留 Ogg 和 AAC 兼容编码。
+
+## 地理
+
+本作的海陆、河流、湖泊、地名与国家轮廓取自 Natural Earth 的[一千万分之一自然图层](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)、[行政地理图层](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/)和[城市资料](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)。下载文件 ne_10m_land、ne_10m_rivers_lake_centerlines、ne_10m_lakes、ne_10m_populated_places 及 ne_10m_admin_0_countries。海岸、水道经过合并和游戏化整形，边界只用作地名检索参照。
+
+[GeoNames](https://www.geonames.org/export/) 的 [cities500](https://download.geonames.org/export/dump/) 地名数据遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本作选取欧陆和周边 56 个国家与地区的部分记录，去除个别历史地点及市内分区，投影、对照别名、排序及压缩后用于离线检索。数据取自制作时的下载快照，参考人口年份不一，不能作为现时人口排名。
+
+旧战役地理兼容层沿用以下来源。
+
+欧洲海岸、主要河流和九座首府坐标取自 [Natural Earth 1∶50m 自然地理数据](https://www.naturalearthdata.com/downloads/50m-physical-vectors/) 与 [Natural Earth 1∶50m 人文地理数据](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/)。[Natural Earth 使用说明](https://www.naturalearthdata.com/about/terms-of-use/)将该地图集置于公有领域。
+
+使用图层 ne_50m_land、ne_50m_rivers_lake_centerlines 和 ne_50m_populated_places_simple。游戏截取部分欧陆，按经纬度缩放并栅格化，重布城市内河道、道路、跨海桥、资源区和防御走廊。城市坐标为地理参照，街区、战线与距离经过玩法设计。
+
+## 人物与材质
+
+士兵、感染者、市民、马匹、武器、车辆、建筑网格和动作以代码制作。面部使用 Dan Ulrich 的公有领域 [CC0 基础头部雕塑](https://commons.wikimedia.org/wiki/File:Head_(Sculpting)_-_Realistic_by_Dan_Ulrich_(CC0).stl)，经焊接、减面、尺寸校正与顶点着色。人体比例参考他的 [CC0 人体基础网格](https://commons.wikimedia.org/wiki/File:Body_male_realistic_by_Dan_Ulrich_(CC0).stl) 的尺寸。游戏只使用穿衣、着甲或佩戴装备的角色。
+
+地表、砖石、屋瓦、木料、金属、皮革和织物采用 [Poly Haven 的 CC0 资产](https://polyhaven.com/license)。十二套常用表面在极致档上使用原生 4K 底色、2K 法线和 1K 通道图。BC7 纹理含完整的多级采样，原图来源和校验记录见 pbr-4k.json。原有 1K 离线兼容组见 materials.json。风动树叶使用 [Island Tree 01 的叶片材质](https://polyhaven.com/a/island_tree_01)，配合本项目创建的枝干与叶片网格，三个贴图的来源见 foliage.json。
+
+晴天、日落和阴雨的天空与环境高光使用三张 Poly Haven 高动态范围全景图，分别为 [Kloppenheim 03](https://polyhaven.com/a/kloppenheim_03_puresky)、[Industrial Sunset](https://polyhaven.com/a/industrial_sunset_puresky) 和 [Kloppenheim 01](https://polyhaven.com/a/kloppenheim_01_puresky)。可核对 skies.json 中的 2K HDR 源文件和校验值。
+
+主菜单背景由项目使用者提供。路径及动态层说明见 [ART.md](ART.md)。命令和目录中的 1,134 个图集位置由三维模型离线渲染，九张战局预览均在对应战役内取景。
+
+## 配乐
+
+六段配乐由本项目编排和合成。管弦乐音色来自 Versilian Studios 和 Sam Gossner 的 [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/)，采样文件取自[官方开源样本库](https://github.com/sgossner/VSCO-2-CE)，按 CC0 使用。instruments.json 包含采样的具体路径和源版本，score.json 列出六段音频的时长、声道与峰值。
+
+| 文件 | 用途 |
+|---|---|
+| theme.ogg | 主菜单与战前准备 |
+| cities.ogg | 城市管理和行军 |
+| dark.ogg | 入夜与恶劣天气 |
+| front.ogg | 交火 |
+| won.ogg | 收复东境 |
+| lost.ogg | 首府失守 |
+
+## 环境与动作音效
+
+枪械近场、远场与机械采样来自 [The Free Firearm Sound Library 的 CC0 镜像](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary)。结合音高、包络和混响处理区分距离与武器。爆炸、弹壳弹跳、金属和木料撞击分别混合多层声源。
+
+脚步、撞击、装备和交互从 Kenney 的 [Impact Sounds](https://kenney.nl/assets/impact-sounds)、[RPG Audio](https://kenney.nl/assets/rpg-audio) 和 [Sci-Fi Sounds](https://kenney.nl/assets/sci-fi-sounds) 选取。压缩包附带的 Kenney 授权为 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)。
+
+感染者、挥砍、弓弦等音源使用 artisticdude 的 [Zombies Sound Pack](https://opengameart.org/content/zombies-sound-pack)、[RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) 和 Ogrebane 的 [Battle Sound Effects](https://opengameart.org/content/battle-sound-effects)。[上游 CC0 素材目录](https://github.com/Mcamento8/open-game-sfx-index/blob/main/SOURCES.md)列有对应作者和压缩包名称。
+
+环境层使用维基共享资源标记为 CC0 的 [Swale 水声](https://commons.wikimedia.org/wiki/File:Swale.ogg)、[黑鸫鸣声](https://commons.wikimedia.org/wiki/File:Common_blackbird_singing_denoised.flac)、[Six Horses Galloping By](https://commons.wikimedia.org/wiki/File:Six_Horses_Galloping_By.ogg) 及 [Dragout 远处战场声](https://commons.wikimedia.org/wiki/File:Dragout_-_War_sounds_(cc0)_(freesound).ogg)。阵雨、阵风、短促爆裂和低频冲击中还有程序合成的部分。field.json 和 sfx.json 提供采样与成品索引。
+
+## 实时光照
+
+屏幕空间追踪参考 [McGuire 与 Mara 的实时屏幕空间光线追踪论文](https://jcgt.org/published/0003/04/04/)。网格内的三维光线步进参考 [Amanatides 与 Woo 的体素遍历算法](https://www.eecs.yorku.ca/~amana/research/grid.pdf)。间接光与遮挡的设计参考 [NVIDIA 的交互式体素间接光研究](https://research.nvidia.com/labs/rtr/publication/crassin2011givoxels/)。本作用半分辨率、有限距离和离散化的可见模型表面来控制成本。近场网格采集静态姿态近似，不能精确跟随所有骨骼和叶片。水面另有实时镜像绘制，远景与天空使用近似。程序通过 WebGL 2 着色器运行，无需专用硬件光追接口。
+
+## 语言与界面
+
+繁体中文词表使用 [OpenCC-JS](https://github.com/nk2028/opencc-js) 的词汇转换作底稿，使用版本 1.4.2。英语、日语及韩语部分文本的开发初稿使用 [MADLAD-400](https://huggingface.co/google/madlad400-3b-mt) 的 [CTranslate2 转换版](https://huggingface.co/olob0/madlad400-3b-mt-ct2-int8_float16) 在本机辅助翻译。菜单、兵种、战役、科技和指令另设统一词汇并检查布局。游戏仅包含词表成品，不包含翻译模型、开发库或联网翻译请求。OpenCC-JS 组件许可另存于 OpenCC-notices.md。
+
+图形调度参考 [MDN 的动画帧回调](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)、[WebGL 渲染建议](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices) 和 [Three.js 的实例化网格](https://threejs.org/docs/pages/InstancedMesh.html)。实际帧率随画质、战局、硬件和所用浏览器变化。
+
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT License
+
+Copyright (c) 2020-2021 The nk2028 Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+# Third-Party Licenses
+
+This document lists third-party software whose data or code is incorporated into
+`opencc-js` and describes the associated license obligations.
+
+---
+
+## opencc-data
+
+- **Package**: [`opencc-data`](https://www.npmjs.com/package/opencc-data)
+- **Repository**: &lt;https://github.com/nk2028/opencc-data>
+- **License**: Apache License, Version 2.0
+
+Dictionary data distributed with `opencc-js` is generated at build time from the
+source files provided by the `opencc-data` package.  The generated data is
+therefore a derivative work of `opencc-data` and is redistributed under the
+terms of the Apache License, Version 2.0.
+
+A copy of the Apache License, Version 2.0 is reproduced below.
+
+```
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship made available under
+      the License, as indicated by a copyright notice that is included
+      in or attached to the work (an example is provided in the Appendix
+      below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and derivative works thereof.
+
+      "Contribution" shall mean, as submitted to the Licensor for inclusion
+      in the Work by the copyright owner or by an individual or Legal Entity
+      authorized to submit on behalf of the copyright owner. For the purposes
+      of this definition, "submitted" means any form of electronic, verbal,
+      or written communication sent to the Licensor or its representatives,
+      including but not limited to communication on electronic mailing lists,
+      source code control systems, and issue tracking systems that are managed
+      by, or on behalf of, the Licensor for the purpose of discussing and
+      improving the Work, but excluding communication that is conspicuously
+      marked or designated in writing by the copyright owner as "Not a
+      Contribution."
+
+      "Contributor" shall mean Licensor and any Legal Entity on behalf of
+      whom a Contribution has been received by the Licensor and included
+      within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by the combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a cross-claim
+      or counterclaim in a lawsuit) alleging that the Work or any
+      Contribution embodied within the Work constitutes direct or contributory
+      patent infringement, then any patent licenses granted to You under
+      this License for that Work shall terminate as of the date such
+      litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or Derivative Works
+          a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, You must include a readable copy of the
+          attribution notices contained within such NOTICE file, in
+          at least one of the following places: within a NOTICE text
+          file distributed as part of the Derivative Works; within
+          the Source form or documentation, if provided along with the
+          Derivative Works; or, within a display generated by the
+          Derivative Works, if and wherever such third-party notices
+          normally appear. The contents of the NOTICE file are for
+          informational purposes only and do not modify the License.
+          You may add Your own attribution notices within Derivative
+          Works that You distribute, alongside or in addition to the
+          NOTICE text from the Work, provided that such additional
+          attribution notices cannot be construed as modifying the
+          License.
+
+      You may add Your own license statement for Your modifications and
+      may provide additional grant of rights to use, copy, modify, merge,
+      publish, distribute, sublicense, and/or sell copies of the
+      Derivative Works, subject to the terms of this License for the
+      Work itself.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any conditions of TITLE,
+      NONINFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR
+      PURPOSE. You are solely responsible for determining the
+      appropriateness of using or reproducing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or exemplary damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or all other
+      commercial damages or losses), even if such Contributor has been
+      advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may offer only
+      conditions consistent with this License, and charge a fee for,
+      acceptance of support, warranty, indemnity, or other liability
+      obligations and/or rights consistent with this License.
+
+   END OF TERMS AND CONDITIONS
+```
+
+
+
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+   1. You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+   2. You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+   3. You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+   4. If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
+
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+
+
+	
+
+	Impact Sounds (1.0)
+
+	Created/distributed by Kenney (www.kenney.nl)
+	Creation date: 19-12-2019
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+	Support us by crediting Kenney or www.kenney.nl (this is not mandatory)
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Request:  http://request.kenney.nl
+	Patreon:  http://patreon.com/kenney/
+
+	Follow on Twitter for updates:
+	http://twitter.com/KenneyNL
+
+	
+
+	RPG Audio
+
+	by  Kenney Vleugels (Kenney.nl)
+
+			------------------------------
+
+	License (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You may use these assets in personal and commercial projects.
+	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Request:  http://request.kenney.nl
+
+	Follow on Twitter for updates:
+	@KenneyNL
+
+	
+
+	Sci-Fi Sounds (1.0)
+
+	Created/distributed by Kenney (www.kenney.nl)
+	Creation date: 11-10-2020
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+	Support us by crediting Kenney or www.kenney.nl (this is not mandatory)
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Patreon:  http://patreon.com/kenney/
+
+	Follow on Twitter for updates:
+	http://twitter.com/KenneyNL</pre></html>
