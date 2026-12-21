@@ -7454,5 +7454,9 @@ html:lang(en) #home .home-nav{width:clamp(302px,26vw,540px)}
 @media(max-width:560px){#popup .roomDialog{padding-inline:13px}.roomModes,.roomFields{grid-template-columns:minmax(0,1fr)}.roomDialog .table51{font-size:15px;gap:10px}.roomModes article{padding:9px 12px}.roomModes article strong{font-size:16px}.roomDialog .btn{font-size:14px;padding:8px 12px}.seats51 li{grid-template-columns:minmax(0,1.13fr) minmax(40px,.8fr) minmax(42px,.82fr) auto;text-align:left}.seats51 li small{display:none}.roomDialog .roomBar{position:sticky;bottom:-10px;z-index:2;padding-block:8px;background:#131e23fc;justify-content:space-between}.roomHero b{font-size:1.9em}.roomCode>div{gap:6px}}
 @media(max-height:490px) and (orientation:landscape){.roomDialog .btn{font-size:14px;padding:7px 11px}.roomModes article{padding:9px}.roomDialog .table51{gap:9px}.roomDialog .roomBar{position:sticky;bottom:-9px;z-index:2;padding-block:6px;background:#111e23f7}.roomQR{max-width:40vw}}
 
+.seats51{max-height:min(36vh,410px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#886348 #132228}
+.seats51 li{min-height:45px;grid-template-columns:minmax(0,1.35fr) minmax(88px,1fr) minmax(76px,1fr) minmax(48px,.53fr) auto}
+@media(max-width:560px){.seats51 li{grid-template-columns:minmax(0,1fr) minmax(62px,.85fr) minmax(44px,.8fr) auto;min-height:46px}.seats51{max-height:42dvh}.seats51 .roomKick{min-height:41px;padding:4px 7px}}
+
 
 #boot .bootNote{max-width:min(94vw,590px);line-height:1.6;font-size:15px;text-align:center;color:#f3d8a9}#boot a{color:#fff1cd;text-decoration:underline}#boot em{font-size:clamp(24px,5vw,45px)}.webShare input{user-select:text;-webkit-user-select:text}
