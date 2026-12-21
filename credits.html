@@ -641,6 +641,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 图形调度参考 [MDN 的动画帧回调](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)、[WebGL 渲染建议](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices) 和 [Three.js 的实例化网格](https://threejs.org/docs/pages/InstancedMesh.html)。实际帧率随画质、战局、硬件和所用浏览器变化。
 
+## 联机、扫码与标题
+
+互联网联机使用 [PeerJS 1.5.5](https://github.com/peers/peerjs) 和浏览器的 WebRTC 数据通道。主动选择互联网连接并创建或加入房间后才会请求公共信令服务。局域网模式使用 [ws](https://github.com/websockets/ws)，本机双窗口使用 BroadcastChannel。浏览器里的邀请二维码由 [node-qrcode](https://github.com/soldair/node-qrcode) 在本地生成。相关库及其依赖的许可在 network-licenses.txt 中，桌面服务另附 Relay-LICENSES.txt。Windows 移动版传送器使用 [QRCoder 1.10.0](https://www.nuget.org/packages/QRCoder/1.10.0)，附有 QRCoder-MIT.txt。
+
+片头是本游戏战役实机录制的循环视频。标题字体使用 [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng)、[Yuji Syuku](https://fonts.google.com/specimen/Yuji+Syuku)、[Nanum Brush Script](https://fonts.google.com/specimen/Nanum+Brush+Script) 和 [Cinzel](https://fonts.google.com/specimen/Cinzel)。游戏使用重命名的字形子集。各字体附带相应的 SIL Open Font License 文件。
+
 
 The MIT License
 

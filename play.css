@@ -6665,6 +6665,15 @@ body[data-view=live] #hud.in-cinema~#popup[hidden]~#toast{top:calc(var(--sat) + 
  .guide #museumData{font-size:13px;padding:7px}
  .guide #modelMoves .tabbtn{padding:3px 5px}
 }
+/* Keep all five guide tabs reachable beside the close target in portrait. */
+@media (max-width: 600px) and (orientation:portrait){
+ #popup .guide>header .brief-tabs{display:flex;gap:0;margin:0;padding:0;align-self:center}
+ #popup .guide>header .brief-tabs .tabbtn{
+  flex:1 1 auto;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;
+  font-size:clamp(11.5px,3.25vw,14px);line-height:1.15;letter-spacing:0;padding:2px 3px
+ }
+ #popup .guide>header>.sq{flex:none}
+}
 
 /* Infection command deck. Keep live orders anchored while the simulation runs. */
 body[data-faction=swarm] :is(#top,#cockpit,#fieldBar,.mapconsole){
@@ -7226,6 +7235,16 @@ html:lang(en) #hud #card .command .icon{margin-bottom:.87em}
  #hud #sectorStrip .fort-ready svg{display:none}
 }
 
+@media(max-width:359px){
+ html:lang(en) #briefing .brief-head .mobile-map,html:lang(en) #briefing .mobile-map{padding-inline:5px;gap:4px;font-size:12px;min-height:42px}
+}
+@media(max-width:480px) and (orientation:portrait){
+ #popup .cp-board nav{flex-wrap:wrap;overflow-x:visible;gap:0}
+ #popup .cp-board nav .cp-btn{flex:1 0 24%;padding:3px;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.18;border-block-end:1px solid #b0946730}
+}
+@media(min-width:481px) and (max-width:740px){
+ #popup .cp-board nav .cp-btn{flex:1 0 auto}
+}
 
 /* Input on a tablet is independent from the cost of its rendering path. */
 #home .rigShortcut{display:inline-grid;place-items:center;color:#f2ce91}
