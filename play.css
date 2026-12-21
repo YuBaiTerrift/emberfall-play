@@ -7458,5 +7458,17 @@ html:lang(en) #home .home-nav{width:clamp(302px,26vw,540px)}
 .seats51 li{min-height:45px;grid-template-columns:minmax(0,1.35fr) minmax(88px,1fr) minmax(76px,1fr) minmax(48px,.53fr) auto}
 @media(max-width:560px){.seats51 li{grid-template-columns:minmax(0,1fr) minmax(62px,.85fr) minmax(44px,.8fr) auto;min-height:46px}.seats51{max-height:42dvh}.seats51 .roomKick{min-height:41px;padding:4px 7px}}
 
+.roomDialog .roomFields label[hidden],.roomDialog .roomCheck[hidden]{display:none!important}
+.campSeats{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px}
+.campSeats>span{flex:1 1 122px;text-align:center;font-size:15px;padding:10px 8px;color:#badee5;border:1px solid #3f615f;background:#143136}
+.campSeats>span.side1{background:#392021;color:#ffb5a1;border-color:#6c4036}
+.campSeats b{font:600 16px Consolas,monospace}
+.roomDialog .postRow{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.postRow span{font-size:14px;color:#c7d5d6;margin-right:5px}
+#popup .postRow .btn{padding:6px 11px;font-size:14px;min-height:41px}
+#popup .postRow .btn.here{background:#704525;color:#ffe6ba;opacity:1;border-color:#e6b172}
+#popup .roomDialog .roomBar{position:sticky;bottom:-12px;padding:9px 0;z-index:2;background:#111e23fa}
+@media(min-width:800px){.roomDialog:has(.seats51) .table51{gap:9px}.roomDialog:has(.seats51) .roomHelp{font-size:14px}.roomDialog:has(.seats51) .seats51{max-height:32dvh}}
+
 
 #boot .bootNote{max-width:min(94vw,590px);line-height:1.6;font-size:15px;text-align:center;color:#f3d8a9}#boot a{color:#fff1cd;text-decoration:underline}#boot em{font-size:clamp(24px,5vw,45px)}.webShare input{user-select:text;-webkit-user-select:text}
